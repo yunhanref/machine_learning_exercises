@@ -1,61 +1,37 @@
-# Batch Gradient Descent is an algorithm that calculates all losses with typically 0 starting weights -> takes cost -> tries to reduce it.
 
-# This function calculates all losses of each instance using "Mean Squared Errors" technique.
-# Then calculates the cost function which is sum of all losses divided to instance count.
-def compute_cost(
-    features: list[float], labels: list[float], bias: float, weight: float
-) -> float:
-    total_loss = 0.0
-    for x_val, y_val in zip(features, labels):
-        pred = bias + weight * x_val    # THE MAIN FORMULA OF SINGLE PARAMETER LINEAR REGRESSION. CURRENTLY THERE IS NO BIAS, WEIGHT OR X_VAL.
-                                        # THOSE VALUES WILL BE CALCULATED AND TAKEN FROM THE gradient_descent_step() FUNCTION.
-
-        loss = (pred - y_val) ** 2      # EACH INSTANCE LOSS CALCULATED WITH MSE.
-        total_loss += loss              # TOTAL LOSS IS SUM OF ALL INDIVIDUAL INSTANCE LOSSES.
-    return total_loss / len(labels)     # RETURNS COST VALUE. BIGGER THE COST, BIGGER THE FAILURE. WE WILL TRY TO REDUCE THIS VALUE.
-
-
-def gradient_descent_step(
-    features: list[float],
-    labels: list[float],
-    bias: float,
-    weight: float,
-    learning_rate: float,
-) -> tuple[float, float]:
-    grad_bias = 0.0
-    grad_weight = 0.0
+def gradient_descent(features:list[float],labels:list[float],learning_rate:float,weight:float,bias:float) -> tuple[float,float]:
     n = len(features)
+    bias_gradient = 0.0
+    weight_gradient = 0.0
+    for x_val,y_val in zip(features,labels):
+        prediction = bias + weight * x_val
+        plain_error = prediction - y_val
+        bias_gradient += plain_error
+        weight_gradient += plain_error * x_val
+    bias_gradient = (2.0/n) * bias_gradient
+    weight_gradient = (2.0/n) * weight_gradient
 
-    # MSE = (1/n) * sum((pred - y)**2) differentiations are:
-    # d(MSE)/d(bias)   = (2/n) * sum(pred - y)
-    # d(MSE)/d(weight) = (2/n) * sum((pred - y) * x)
-    for x_val, y_val in zip(features, labels):
-        pred = bias + weight * x_val    # THIS IS THE SINGLE PARAMETER LINEAR REGRESSION FUNCTION, THIS IS WHERE THE PREDICTION PART COMES IN.
-        error = pred - y_val
-        grad_bias += error
-        grad_weight += error * x_val
-
-    grad_bias = (2.0 / n) * grad_bias
-    grad_weight = (2.0 / n) * grad_weight
-
-    new_bias = bias - learning_rate * grad_bias
-    new_weight = weight - learning_rate * grad_weight
+    new_bias = bias - learning_rate * bias_gradient
+    new_weight = weight - learning_rate * weight_gradient
     return new_bias, new_weight
 
-
-# TRAINING CYCLE
-x = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]            # HOW MANY HOURS A STUDENT AT INDEX "i" HAD STUDIED.
-y = [50.0, 55.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0]   # WHAT GRADE DID THE STUDENT AT INDEX "i" GOT.
-
+features = [1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
+labels = [10.0,20.0,30.0,40.0,50.0,60.0,70.0,80.0,90.0]
 bias = 0.0
 weight = 0.0
-learning_rate = 0.01
-epochs = 1000          # ITERATE 1000 TIMES.
+epoch = 1000
+learning_rate = 0.001
 
-for epoch in range(epochs):
-    bias, weight = gradient_descent_step(x, y, bias, weight, learning_rate)
-    if epoch % 200 == 0 or epoch == epochs - 1:
-        cost = compute_cost(x, y, bias, weight)
-        print(
-            f"Epoch {epoch:4d} | Cost: {cost:8.4f} | bias: {bias:7.4f} | weight: {weight:7.4f}"
-        )
+
+for i in range(epoch):
+    bias,weight = gradient_descent(features, labels, learning_rate, weight, bias)
+print(f"bias: {bias:.4f}, weight: {weight:.4f}")
+
+instance = 1
+total_plain_error = 0.0
+for xi,yi in zip(features,labels):
+    plain_error = (bias+weight*xi)-yi
+    print(f"Error in instance {instance}: {hata:.2f}")
+    step += 1
+    total_plain_error += plain_error
+print(f"average plain error: {total_plain_error/len(features):.2f}")
