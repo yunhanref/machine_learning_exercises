@@ -1,5 +1,3 @@
-__name__ = "__GRADIENT_DESCENT__"
-
 def gradient_descent(features:list[float],labels:list[float],learning_rate:float,weight:float,bias:float) -> tuple[float,float]:
     n = len(features)
     bias_gradient = 0.0
@@ -24,18 +22,19 @@ epoch = 1000
 learning_rate = 0.001
 
 
-if __name__ = "__GRADIENT_DESCENT__":
+if __name__ == "__main__":
     for i in range(epoch):
         bias,weight = gradient_descent(features, labels, learning_rate, weight, bias)
     print(f"bias: {bias:.4f}, weight: {weight:.4f}")
-    
+
     instance = 1
     total_plain_error = 0.0
-    
+
+    print("Plain error in...;")
     for xi,yi in zip(features,labels):
         plain_error = (bias+weight*xi)-yi
-        print(f"Error in instance {instance}: {hata:.2f}")
-        step += 1
+        print(f"instance {instance}: {plain_error:.2f}")
+        instance += 1
         total_plain_error += plain_error
-    
+
     print(f"average plain error: {total_plain_error/len(features):.2f}")
