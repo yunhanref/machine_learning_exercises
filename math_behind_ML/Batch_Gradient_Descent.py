@@ -1,4 +1,4 @@
-# Batch Gradient Descent is an algorithm that calculates all losses with 0 starter weights -> takes cost -> tries to reduce it.
+# Batch Gradient Descent is an algorithm that calculates all losses with typically 0 starting weights -> takes cost -> tries to reduce it.
 
 # This function calculates all losses of each instance using "Mean Squared Errors" technique.
 # Then calculates the cost function which is sum of all losses divided to instance count.
